@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cornflower: #6E9BE8;
+  --color-navy: #17213F;
+  --color-lime-laser: #C8FF1F;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #6E9BE8;
+    color: #17213F;
   }
 }
 

@@ -18,18 +18,15 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-cornflower/30 bg-navy/95 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <a href="#beranda" className="flex items-center gap-2.5 group">
-          {/* <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm transition-transform group-hover:scale-105">
-            <Code2 className="h-5 w-5" />
-          </div> */}
           <div>
-            <span className="block text-lg font-extrabold tracking-tight text-slate-900">
-              Flawless <span className="text-blue-600">Solution</span>
+            <span className="block text-lg font-extrabold tracking-tight text-white">
+              Flawless <span className="text-cornflower">Solution</span>
             </span>
-            <span className="block text-[11px] font-medium text-slate-500 -mt-1">
+            <span className="block text-[11px] font-medium text-cornflower -mt-1">
               Jasa Pembuatan Website
             </span>
           </div>
@@ -41,7 +38,7 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
+              className="text-sm font-semibold text-white/85 transition-colors hover:text-lime-laser"
             >
               {item.label}
             </a>
@@ -53,21 +50,21 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
           <button
             type="button"
             onClick={onOpenQRModal}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-cornflower/40 bg-navy px-3 py-2 text-xs font-semibold text-white transition hover:border-lime-laser hover:text-lime-laser cursor-pointer"
             title="Buka QR Code Akses Cepat"
           >
-            <QrCode className="h-4 w-4 text-blue-600" />
+            <QrCode className="h-4 w-4 text-lime-laser" />
             <span>QR Cepat</span>
           </button>
 
           <a
             href="#pemesanan"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-cornflower/40 bg-cornflower/15 px-3 py-2 text-xs font-semibold text-white transition hover:border-lime-laser hover:bg-cornflower/25"
           >
-            <ShoppingBag className="h-4 w-4 text-blue-600" />
+            <ShoppingBag className="h-4 w-4 text-cornflower" />
             <span className="max-w-[120px] truncate">{selectedPackage?.name}</span>
             {selectedAddonsCount > 0 && (
-              <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-lime-laser px-1.5 py-0.5 text-[10px] font-extrabold text-navy">
                 +{selectedAddonsCount}
               </span>
             )}
@@ -77,7 +74,7 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-lime-laser px-4 py-2 text-xs font-extrabold text-navy shadow-sm transition hover:brightness-95"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Konsultasi WA</span>
@@ -90,15 +87,15 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
             type="button"
             onClick={onOpenQRModal}
             aria-label="QR Code Akses Cepat"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-cornflower/40 bg-navy text-lime-laser"
           >
-            <QrCode className="h-5 w-5 text-blue-600" />
+            <QrCode className="h-5 w-5" />
           </button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-cornflower/40 bg-navy text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,33 +104,33 @@ export default function Navbar({ selectedPackage, selectedAddonsCount, onOpenQRM
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-cornflower/25 bg-navy px-4 py-4 md:hidden">
           <nav className="flex flex-col space-y-1">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-blue-600"
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-white/90 hover:bg-cornflower/20 hover:text-lime-laser"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-4">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-cornflower/20 pt-4">
             <a
               href="#pemesanan"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white"
+              className="flex items-center justify-center gap-2 rounded-xl border border-cornflower/40 bg-cornflower/20 px-4 py-2.5 text-sm font-bold text-white"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4 text-lime-laser" />
               <span>Checkout: {selectedPackage?.name}</span>
             </a>
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white"
+              className="flex items-center justify-center gap-2 rounded-xl bg-lime-laser px-4 py-2.5 text-sm font-extrabold text-navy"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Konsultasi Gratis via WhatsApp</span>
