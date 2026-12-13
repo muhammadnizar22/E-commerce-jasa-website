@@ -1,0 +1,44 @@
+import React from 'react';
+import { Star } from 'lucide-react';
+import { TESTIMONIALS } from '../data/servicesData';
+
+export default function TestimonialsSection() {
+  return (
+    <section className="border-t border-slate-200 bg-slate-50 py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            Testimoni Klien
+          </span>
+          <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            Dipercaya Pemilik Usaha di Seluruh Indonesia
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((item) => (
+            <div
+              key={item.name}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div>
+                <div className="flex gap-1 text-amber-400">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+              </div>
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <p className="text-sm font-bold text-slate-900">{item.name}</p>
+                <p className="text-xs text-slate-500">{item.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
